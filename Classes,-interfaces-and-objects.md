@@ -63,6 +63,16 @@ person Person = new "Rob"
 print person.name
 </pre>
 
+### This keyword
+
+**this** keyword refers to the current object of the class in which **this** is used.
+
+<pre>
+Rectangle class:
+    area int: return randomInt
+    toString str: return "The rectangle area = " + (str this.area)
+</pre>
+
 ## Inheritance
 
 To inherit a class a **hint** after the **class** keyword must be provided.\
