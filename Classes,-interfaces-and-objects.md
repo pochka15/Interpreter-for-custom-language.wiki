@@ -81,7 +81,7 @@ Male <b>class</b> Human Printable Cloneable:
 Much like in java instead of calling *super constructor* there exists a special property for each object, called
  "parent". The rule is to have *parent* initialized right before the body of the new method.\
 So if the derived class has a primary constructor, the parent property must be initialized right in the first line
- inside *new* as in java:
+ inside the constructor as in java:
 
 <pre>
 Dad <b>class</b>:
@@ -93,6 +93,19 @@ Son <b>class</b> Dad
         <i># Here we must initialize the parent property</i>
         parent = new name
         this.age = age
+</pre>
+
+## Abstract classes
+
+An abstract class can have abstract methods and properties. A derived class must override the abstract methods
+
+<pre>
+Polygon <b>class abstract</b>:
+    area int <b>abstract</b>
+
+Rectangle <b>class</b> Polygon:
+    area int <b>overridden</b>:
+        return randomInt
 </pre>
 
 ## Interfaces
@@ -117,9 +130,9 @@ To implement an interface we must provide it's name in *hints* (after the **inte
 
 <pre>
 Ann <b>interface</b> Person:
-    name str overridden:
+    name str <b>overridden</b>:
         <b>return</b> "Ann"
-    age int overridden:
+    age int <b>overridden</b>:
         <b>return</b> 25
 </pre>
 
