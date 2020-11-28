@@ -1,6 +1,51 @@
-# Control Flow: if, for, while
+## Basic Types: Numbers, lists, strings
 
-## If Expression
+### Numbers
+| Type  | Size (bits) |
+|-------|-------------|
+| int   | 32          |
+| long  | 64          |
+| float | 64          |
+
+### Boolean
+
+**bool**: can have either **true** or **false** values
+
+### Literal constants
+
+Decimals: *123*\
+Longs are tagged by a capital L: *123L*
+
+### Operations
+
+- It's supported the standard set of arithmetical operations over numbers (+ - * / %)
+    - floating point division: 10 / 3 = 3.3333333333333335
+    - integer division: 10 // 3 = 3
+- Comparison end equality operators are
+    - Equality checks: a == b and a != b
+    - Comparison operators: a < b, a > b, a <= b, a >= b
+- Built-in operations on booleans include
+    - || – lazy disjunction
+    - && – lazy conjunction
+    - ! - negation
+
+### Strings
+
+The type of strings is **str**. Strings can be concatenated and iterated.\
+String literals are writen in double quotes.
+
+<pre>
+<i># Simple string literal</i>
+helloWorld (str val) = "Hello + " world"
+
+<i># Iteration over a string value</i>
+for character in helloWorld: print character
+</pre>
+
+
+## Control Flow: if, for, while
+
+### If Expression
 
 if is an expression, i.e. it returns a value. The last expression is the value of the if expression.
 
@@ -21,15 +66,20 @@ age (int var) = 10
 isYoung (bool val) = <b>if</b> age < 10 True <b>else</b> False
 </pre>
 
-## For loop
+### For loop
 
-For loop iterates through anything that provides an iterator
+For loop iterates through anything that provides an iterator.\
+Iterator must have:
+
+- function *iterator()*, whose return type
+    - has a member function *next()*, and
+    - has a member function *hasNext()* that returns bool.
 
 <pre>
 <b>for</b> index, value in enumerate (range 1 10): print index value
 </pre>
 
-## While Loop
+### While Loop
 
 Just a usual while loop:
 
@@ -40,7 +90,7 @@ x (int val) = 5
     x -= 1
 </pre>
 
-## Break
+### Break
 
 It's possible to use <b>break</b> keyword to stop the inner loop.\
 To stop some outer loop <b>labels</b> are used. Any loop (for or while) may be marked with a label.
@@ -55,7 +105,7 @@ outer@ for i in range 1 10:
 
 </pre>
 
-## Continue
+### Continue
 
 To continue the loop use the keyword <b>continue</b>
 
