@@ -38,7 +38,7 @@ String literals are writen in double quotes.
 
 <pre>
 <i># Simple string literal</i>
-helloWorld (str val) = "Hello + " world"
+helloWorld str val = "Hello + " world"
 
 <i># Iteration over a string value</i>
 for character in helloWorld: print character
@@ -53,7 +53,7 @@ if is an expression, i.e. it returns a value. The last expression is the value o
 
 <pre>
 <i># Traditional usage</i>
-age (int var) = 10
+age int var = 10
 <b>if</b> nextYear: age = 11
 
 <i># With else</i>
@@ -65,7 +65,7 @@ age (int var) = 10
     "Adult"
 
 <i># As expression </i>
-isYoung (bool val) = <b>if</b> age < 10 True <b>else</b> False
+isYoung bool val = <b>if</b> age < 10 True <b>else</b> False
 </pre>
 
 ### For loop
@@ -86,7 +86,7 @@ Iterator must have:
 Just a usual while loop:
 
 <pre>
-x (int val) = 5
+x int val = 5
 <b>while</b> x > 0:
     print x
     x -= 1
