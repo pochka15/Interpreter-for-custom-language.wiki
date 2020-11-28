@@ -1,24 +1,26 @@
-## Basic Types: Numbers, lists, strings
+# Basic Types: Numbers, strings, operators
 
-### Numbers
+## Numbers
 | Type  | Size (bits) |
 |-------|-------------|
 | int   | 32          |
 | long  | 64          |
 | float | 64          |
 
-### Boolean
+## Boolean
 
-**bool**: can have either **true** or **false** values
+Boolean values are of type: **bool**. They can have either **true** or **false** values.
 
-### Literal constants
+## Literal constants
 
 Decimals: *123*\
-Longs are tagged by a capital L: *123L*
+Longs are tagged by a capital L: *123L*\
+Floating point numbers: *123.456*
 
-### Operations
+## Operations
 
 - It's supported the standard set of arithmetical operations over numbers (+ - * / %)
+- Numbers division
     - floating point division: 10 / 3 = 3.3333333333333335
     - integer division: 10 // 3 = 3
 - Comparison end equality operators are
@@ -29,7 +31,7 @@ Longs are tagged by a capital L: *123L*
     - && – lazy conjunction
     - ! - negation
 
-### Strings
+## Strings
 
 The type of strings is **str**. Strings can be concatenated and iterated.\
 String literals are writen in double quotes.
