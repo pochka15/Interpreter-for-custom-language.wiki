@@ -1,10 +1,10 @@
-# Classes and objects
+# Classes, interfaces and objects
 
 All classes are of type **Any**.\
 **Any** has two methods: equals() and toString().
 
 
-## Declaration
+## Class declaration
 
 To declare a class we set it's name then we say that it's a class using the keyword **class**.\
 and optionally we can write some hints which explain what it inherits and if it is an abstract class for example:
@@ -44,7 +44,7 @@ To call a constructor we call the **new** function:
 passport Passport = new name age
 ```
 
-### Properties
+### Object properties
 
 Properties can be declared either as mutable using the **var** keyword, or as read-only using the **val** keyword.\
 read-only property must be assigned in the constructor:
@@ -65,9 +65,9 @@ print person.name
 
 ## Inheritance
 
-To inherit a class there must be provided a **hint** after the **class** keyword.\
+To inherit a class a **hint** after the **class** keyword must be provided.\
 The hint contains optionally the name of the
- parent class and after the parent class there can be declared some implemented interfaces.\
+ parent class and after the parent class implemented interfaces can be provided.\
 A class can inherit only 1 other class as in Java and implement an arbitrary amount of interfaces:
 
 <pre>
@@ -79,7 +79,7 @@ Male <b>class</b> Human Printable Cloneable:
 ### Parent property
 
 Much like in java instead of calling *super constructor* there exists a special property for each object, called
- "parent". The rule is to have *parent* initialized right before the main body of the "new" function.\
+ "parent". The rule is to have *parent* initialized right before the body of the new method.\
 So if the derived class has a primary constructor, the parent property must be initialized right in the first line
  inside *new* as in java:
 
@@ -93,4 +93,49 @@ Son <b>class</b> Dad
         <i># Here we must initialize the parent property</i>
         parent = new name
         this.age = age
+</pre>
+
+## Interfaces
+
+Interfaces in can contain declarations of abstract methods, as well as method implementations.
+ What makes them different from abstract classes is that interfaces cannot store state.
+ They can have properties but these need to be abstract or to provide accessor implementations.
+
+An interface is defined using the keyword **interface**
+
+<pre>
+Person <b>interface</b>:
+    name str:
+        return "" <i># by default</i>
+    # TODO(@pochka15): should I use abstract for methods without the body?
+    age int abstract
+    stringRepresentation str:
+        <b>return</b> name + (str age)
+</pre>
+
+To implement an interface we must provide it's name in *hints* (after the **interface** keyword):
+
+<pre>
+Ann <b>interface</b> Person:
+    name str overridden:
+        <b>return</b> "Ann"
+    age int overridden:
+        <b>return</b> 25
+</pre>
+
+### Interface inheritance
+
+An interface can derive from other interfaces and thus both provide implementations for their members and declare new
+ functions and properties. Quite naturally, classes implementing such an interface are only required to define
+ the missing implementations:
+
+<pre>
+Named interface:
+    name str abstract
+
+<i># Class that will implement the Person interface must override the firstName and lastName</i>
+Person interface Named:
+    firstName str abstract
+    lastName str abstract
+    name str overridden: return firstName + lastName
 </pre>
