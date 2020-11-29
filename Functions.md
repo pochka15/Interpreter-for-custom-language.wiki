@@ -38,6 +38,6 @@ person str <b>val</b> = formattedInformation("Rob", 20)
 intToStr (value int) str:
     <b>return</b> "Hello, " + value
 
-howAreYou str (converter Func&lt;int, str&gt;):
+howAreYou (converter Func&lt;int, str&gt;) str:
     <b>return</b> converter(10) + ", howAreYou"
 </pre>
