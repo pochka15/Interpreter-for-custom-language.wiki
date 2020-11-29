@@ -115,3 +115,19 @@ To continue the loop use the keyword <b>continue</b>
     <b>if</b> index == 5: <b>continue</b>
     print(index)
 </pre>
+
+## Variables
+
+It's possible to declare a variable use **var** keyword. If you want to declare a read-only variable use **val**
+ keyword. By default a variable is declared as read-only.
+
+<pre>
+<i># <b>var</b></i>
+name str <b>var</b> = "Name"
+name = "Edited name"
+
+<i># <b>val</b></i>
+hello str <b>val</b> = "Hello"
+<i># Without explicit <b>val</b></i>
+hello2 str = "Hello"
+</pre>
