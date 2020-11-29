@@ -5,14 +5,16 @@
 Function declaration has the next syntax:
 
 <pre>
-functionName (argName1 Arg1Type, argName2 Arg2Type) returnType [abstract]:
+<i>something in brackets [] mean optional</i>
+functionName[&lt;Type parameters&gt;](argName1 Arg1Type, argName2 Arg2Type)
+[visibility modifiers] returnType [abstract]:
     <b>return</b> something
 </pre>
 
 Example:
 
 <pre>
-sum (value1 int, value2 int) int:
+sum(value1 int, value2 int) int:
     <b>return</b> value1 + value2
 </pre>
 
@@ -25,7 +27,7 @@ When calling a function the arguments must be provided in the proper sequence as
 
 <pre>
 <i># Declare a formattedInformation function</i>
-formattedInformation (name str, age int) str:
+formattedInformation(name str, age int) str:
     <b>return</b> name + str(age)
 
 <i># Make a function call and assign it to a value</i>
@@ -34,10 +36,13 @@ person str <b>val</b> = formattedInformation("Rob", 20)
 
 ## Pass a function into another function
 
+To declare *function* parameter use Func<Type1, Type2, Type3, ..., TypeN> object. The sequence of types means the type of the
+ function parameters and the last type is the return type. In this case it's typeN.
+
 <pre>
-intToStr (value int) str:
+intToStr(value int) str:
     <b>return</b> "Hello, " + value
 
-howAreYou (converter Func&lt;int, str&gt;) str:
+howAreYou(converter Func&lt;int, str&gt;) str:
     <b>return</b> converter(10) + ", howAreYou"
 </pre>
