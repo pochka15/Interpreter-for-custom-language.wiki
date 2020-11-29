@@ -164,6 +164,30 @@ You can provide implementations for a predefined set of operators on your types.
 | a >= b     | a.compareTo(b) >= 0 |
 | a <= b     | a.compareTo(b) <= 0 |
 
+## Visibility modifiers
+
+Functions and properties can have visibility modifiers.
+ You can use **private** **public** and **protected** modifiers.
+ Visibility modifiers only make sense inside the class declaration and **public** is used by default.\
+To set the modifier for the function set it after the function arguments:
+
+<pre>
+Person <b>class</b>:
+    name str <b>private</b>
+    age int <b>protected</b>
+    mood str <b>var</b> <b>public</b> <i># <b>public</b> by default</i>
+
+    new (name str, age int):
+        <b>this</b>.name = name
+        <b>this</b>.age = age
+
+    changeMood(str newMood) <b>protected</b> void:
+        <b>this</b>.mood = newMood
+</pre>
+
+If you mark something as private it's only visible inside for the class instance. Protected is like private but
+ the same time it's visible for the subclasses.
+
 ## Interfaces
 
 Interfaces in can contain declarations of abstract methods, as well as method implementations.
