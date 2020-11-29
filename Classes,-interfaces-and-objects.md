@@ -134,6 +134,36 @@ Rectangle <b>class</b> Polygon:
         <b>return</b> randomInt()
 </pre>
 
+## Operators overloading
+
+You can provide implementations for a predefined set of operators on your types.
+ These operators have fixed symbolic representation (like + or *) and fixed precedence.
+ To implement an operator, we provide a member function with a fixed name,
+ for the corresponding type, i.e. left-hand side type for binary operations and argument type for unary ones.
+ Functions that overload operators need to a corresponding name.
+
+| Expression | Translated to       |
+|------------|---------------------|
+| +a         | a.unaryPlus()       |
+| -a         | a.unaryMinus()      |
+| !a         | a.not()             |
+| a + b      | a.plus(b)           |
+| a - b      | a.minus(b)          |
+| a * b      | a.times(b)          |
+| a / b      | a.div(b)            |
+| a % b      | a.rem(b)            |
+| a in b     | b.contains(a)       |
+| a !in b    | !b.contains(a)      |
+| a += b     | a.plusAssign(b)     |
+| a -= b     | a.minusAssign(b)    |
+| a *= b     | a.timesAssign(b)    |
+| a /= b     | a.divAssign(b)      |
+| a %= b     | a.remAssign(b)      |
+| a > b      | a.compareTo(b) > 0  |
+| a < b      | a.compareTo(b) < 0  |
+| a >= b     | a.compareTo(b) >= 0 |
+| a <= b     | a.compareTo(b) <= 0 |
+
 ## Interfaces
 
 Interfaces in can contain declarations of abstract methods, as well as method implementations.
