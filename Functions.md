@@ -5,7 +5,7 @@
 Function declaration has the next syntax:
 
 <pre>
-functionName (argName1 Arg1Type, argName2 Arg2Type) returnType:
+functionName (argName1 Arg1Type, argName2 Arg2Type) returnType [abstract]:
     <b>return</b> something
 </pre>
 
