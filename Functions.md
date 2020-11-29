@@ -7,7 +7,7 @@ Function declaration has the next syntax:
 <pre>
 <i>something in brackets [] mean optional</i>
 functionName[&lt;Type parameters&gt;](argName1 Arg1Type, argName2 Arg2Type)
-[visibility modifiers] returnType [abstract or overriden]:
+[visibility modifier] returnType [abstract or overriden]:
     <b>return</b> something
 </pre>
 
