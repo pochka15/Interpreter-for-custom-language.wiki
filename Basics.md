@@ -78,7 +78,7 @@ Iterator must have:
     - has a member function *hasNext()* that returns bool.
 
 <pre>
-<b>for</b> index, value in enumerate (range 1 10): print index value
+<b>for</b> index, value in enumerate(range(1, 10)): print(index, value)
 </pre>
 
 ### While Loop
@@ -88,7 +88,7 @@ Just a usual while loop:
 <pre>
 x int val = 5
 <b>while</b> x > 0:
-    print x
+    print(x)
     x -= 1
 </pre>
 
@@ -100,11 +100,10 @@ Labels have the form of an identifier followed by the @ sign, for example: abc@,
 To label an expression, we just put a label in front of it:
 
 <pre>
-outer@ for i in range 1 10:
-    inner@ for j in range 1 5:
+outer@ for i in range(1, 10):
+    inner@ for j in range(1, 5):
         if i == 5: break outer@
-        print i j
-
+        print(i, j)
 </pre>
 
 ### Continue
@@ -112,7 +111,7 @@ outer@ for i in range 1 10:
 To continue the loop use the keyword <b>continue</b>
 
 <pre>
-<b>for</b> index in range 1 10:
+<b>for</b> index in range(1, 10):
     <b>if</b> index == 5: <b>continue</b>
-    print index
+    print(index)
 </pre>
