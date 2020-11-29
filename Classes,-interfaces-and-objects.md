@@ -1,13 +1,13 @@
 # Classes, interfaces and objects
 
 All classes are of type **Any**.\
-**Any** has two methods: equals() and toString().
-
+**Any** has two methods: equals() and toString().\
 
 ## Class declaration
 
 To declare a class we set it's name then we say that it's a class using the keyword **class**.\
-and optionally we can write some hints which explain what it inherits and if it is an abstract class for example:
+and optionally we can write some hints which explain what it inherits and if it is an abstract class for example.\
+After the class is declared it's instantiated an object with the name of the class that has a function **new**.
 
 <pre>
 Human <b>class</b>:
@@ -21,9 +21,32 @@ Male <b>class</b> Human:
 ## Class body
 
 Class body can contain:
-- Constructors (they are functions)
 - Functions
+- Constructors (they are the *new* functions)
 - Properties
+
+
+### Functions
+
+Classes cannot have so called **static** functions as in java. Instead of this it's possible to declare a function
+ outside the class declaration and call it as a static function.\
+To call a function of an instance, use **dot** notation:
+
+<pre>
+<i># class declaration</i>
+Person <b>class</b>:
+    name str <b>val</b> = "Rob"
+    printName: print name
+
+p Person = new <i># Or you can call Person.new</i>
+p.printName
+
+<i># simplified version (brackets are necessary since we call printName on object, not on function)</i>
+(Person.new).printName
+
+<i># Wrong!!! call printName on function</i>
+<i>Person.new.printName</i>
+</pre>
 
 ### Constructors
 
@@ -31,11 +54,11 @@ Constructor is just a **new** function which returns an object:
 
 <pre>
 Person <b>class</b>:
-    new Person # (Person) can be omitted
+    new Person <i># Person can be omitted</i>
         name str,
         age String:
-            this.name = name
-            this.age = age
+            <b>this</b>.name = name
+            <b>this</b>.age = age
 </pre>
 
 To call a constructor we call the **new** function:
@@ -54,7 +77,7 @@ Person <b>class</b>:
     mood str <b>var</b>
 
     new name str:
-        this.name = name
+        <b>this</b>.name = name
 </pre>
 
 To use a property use *dot* notation:
@@ -69,8 +92,8 @@ print person.name
 
 <pre>
 Rectangle class:
-    area int: return randomInt
-    toString str: return "The rectangle area = " + (str this.area)
+    area int: <b>return</b> randomInt
+    toString str: <b>return</b> "The rectangle area = " + (str <b>this</b>.area)
 </pre>
 
 ## Inheritance
@@ -96,13 +119,13 @@ So if the derived class has a primary constructor, the parent property must be i
 <pre>
 Dad <b>class</b>:
     new name str:
-        this.name = name
+        <b>this</b>.name = name
 
 Son <b>class</b> Dad
     new name str, age int:
         <i># Here we must initialize the parent property</i>
         parent = new name
-        this.age = age
+        <b>this</b>.age = age
 </pre>
 
 ## Abstract classes
@@ -115,7 +138,7 @@ Polygon <b>class abstract</b>:
 
 Rectangle <b>class</b> Polygon:
     area int <b>overridden</b>:
-        return randomInt
+        <b>return</b> randomInt
 </pre>
 
 ## Interfaces
@@ -129,7 +152,7 @@ An interface is defined using the keyword **interface**
 <pre>
 Person <b>interface</b>:
     name str:
-        return "" <i># by default</i>
+        <b>return</b> "" <i># by default</i>
     # TODO(@pochka15): should I use abstract for methods without the body?
     age int abstract
     stringRepresentation str:
@@ -154,11 +177,11 @@ An interface can derive from other interfaces and thus both provide implementati
 
 <pre>
 Named interface:
-    name str abstract
+    name str <b>abstract</b>
 
-<i># Class that will implement the Person interface must override the firstName and lastName</i>
-Person interface Named:
-    firstName str abstract
-    lastName str abstract
-    name str overridden: return firstName + lastName
+<i># Class that will implement the Person <b>interface</b> must override the firstName and lastName</i>
+Person <b>interface</b> Named:
+    firstName str <b>abstract</b>
+    lastName str <b>abstract</b>
+    name str overridden: <b>return</b> firstName + lastName
 </pre>
