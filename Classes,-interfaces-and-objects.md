@@ -46,7 +46,7 @@ Person.new().printName()
 
 ### Constructors
 
-Constructor is just a **new** function which returns an object:
+Constructor is just a **new** function which returns an object, you don't have to write the return statement:
 
 <pre>
 Person <b>class</b>:
