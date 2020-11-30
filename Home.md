@@ -8,7 +8,7 @@ The language itself is like a reduced version of Kotlin and python. The idea is 
 
 Blocks are taken from python, it means indentations are used to express blocks of code.
 
-Variables have to be assigned in place or in constructor:
+Variables have to be assigned in place or in a class constructor:
 
 <pre>
 <i># good</i>
