@@ -126,7 +126,7 @@ Son <b>class</b> Dad
 
 ## Abstract classes
 
-An abstract class can have abstract methods and properties. A derived class must override the abstract functions.
+An abstract class can have abstract methods and properties. A derived class must override the abstract functions. Abstract class means that there cannot be an instance of an abstract class.
 
 <pre>
 Polygon <b>class</b> <b>abstract</b>:
