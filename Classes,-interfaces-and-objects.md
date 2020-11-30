@@ -99,7 +99,7 @@ A class can inherit only 1 other class as in Java and implement an arbitrary amo
 
 <pre>
 <i># Human is a class and Printable and Cloneable are the interfaces</i>
-Male <b>class</b> Human Printable Cloneable:
+Male <b>class</b> Human, Printable, Cloneable:
     # Male body
 </pre>
 
