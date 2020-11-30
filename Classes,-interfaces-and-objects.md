@@ -130,7 +130,7 @@ Polygon <b>class</b> <b>abstract</b>:
     area() int <b>abstract</b>
 
 Rectangle <b>class</b> Polygon:
-    area() int overridden:
+    area() <b>overridden</b>int:
         <b>return</b> randomInt()
 </pre>
 
@@ -201,7 +201,7 @@ Person <b>interface</b>:
     name() str:
         <b>return</b> "" <i># by default</i>
     <i># abstract keyword is optional</i>
-    age() int <b>abstract</b>
+    age() <b>abstract</b> int
     stringRepresentation() str:
         <b>return</b> name + str(age)
 </pre>
@@ -210,9 +210,9 @@ To implement an interface we must provide it's name in *hints* (after the **inte
 
 <pre>
 Ann <b>interface</b> Person:
-    name() str overridden:
+    name() <b>overridden</b> str:
         <b>return</b> "Ann"
-    age() int overridden:
+    age() <b>overridden</b> int:
         <b>return</b> 25
 </pre>
 
@@ -230,5 +230,5 @@ Named <b>interface</b>:
 Person <b>interface</b> Named:
     firstName() str
     lastName() str
-    name() str overridden: <b>return</b> firstName() + lastName()
+    name() <b>overridden</b> str: <b>return</b> firstName() + lastName()
 </pre>
