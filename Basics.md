@@ -137,6 +137,15 @@ hello str <b>val</b> = "Hello"
 hello2 str = "Hello"
 </pre>
 
+Variables have to be assigned in place or in constructor:
+
+# good
+name str var = ""
+
+name str var
+age int val
+name = "Hello" # Bad!
+
 ## Lists
 
 All the lists are of type List<SomeType>.
