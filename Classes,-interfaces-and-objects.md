@@ -167,6 +167,16 @@ You can provide implementations for a predefined set of operators on your types.
 | a >= b     | a.compareTo(b) >= 0 |
 | a <= b     | a.compareTo(b) <= 0 |
 
+### Indexed access operator
+
+| a[i]                 | a.get(i)                |
+|----------------------|-------------------------|
+| a[i, j]              | a.get(i, j)             |
+| a[i_1, ..., i_n]     | a.get(i_1, ..., i_n)    |
+| a[i] = b             | a.set(i, b)             |
+| a[i, j] = b          | a.set(i, j, b)          |
+| a[i_1, ..., i_n] = b | a.set(i_1, ..., i_n, b) |
+
 ## Visibility modifiers
 
 Functions and properties can have visibility modifiers.
