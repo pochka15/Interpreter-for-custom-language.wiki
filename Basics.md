@@ -82,7 +82,10 @@ Iterator must have:
     - has a member function *next()*, and
     - has a member function *hasNext()* that returns bool.
 
+After the **for** keyword you can declare all the variables that will correspond to the iterated values. E.x. When you iterate through some objects that overload the [] operator then you can declare 2 variables that will correspond to the value[0] and value[1]
+
 <pre>
+<i># Here values of the enumerate function will be of type List, containing 2 elements</i>
 <b>for</b> index, value in enumerate(range(1, 10)): print(index, value)
 </pre>
 
@@ -123,7 +126,7 @@ To continue the loop use the keyword **continue**. Continue also works with labe
 
 ## Variables
 
-It's possible to declare a variable use **var** keyword. If you want to declare a read-only variable use **val**
+It's possible to declare a variable using the **var** keyword. If you want to declare a read-only variable use **val**
  keyword. By default a variable is declared as read-only.
 
 <pre>
@@ -135,4 +138,13 @@ name = "Edited name"
 hello str <b>val</b> = "Hello"
 <i># Without explicit <b>val</b></i>
 hello2 str = "Hello"
+</pre>
+
+## Lists
+
+All the lists are of type List<SomeType>.\
+To create a list use the notation from python:
+
+<pre>
+<i># 
 </pre>
