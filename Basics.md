@@ -1,6 +1,9 @@
 # Basic Types: Numbers, strings, operators
 
 ## Numbers
+
+There are 3 built-in types representing numbers:
+
 | Type  | Size (bits) |
 |-------|-------------|
 | int   | 32          |
@@ -30,6 +33,8 @@ Floating point numbers: *123.456*
     - || – lazy disjunction
     - && – lazy conjunction
     - ! - negation
+
+It's possible to make operators overloading for classes (Read the wiki about classes).
 
 ## Strings
 
@@ -73,7 +78,7 @@ isYoung bool val = <b>if</b> age < 10 True <b>else</b> False
 For loop iterates through anything that provides an iterator.\
 Iterator must have:
 
-- function *iterator()*, whose return type
+- function *iterator()*, whose return type is Iterator<YourClass>
     - has a member function *next()*, and
     - has a member function *hasNext()* that returns bool.
 
@@ -100,19 +105,19 @@ Labels have the form of an identifier followed by the @ sign, for example: abc@,
 To label an expression, we just put a label in front of it:
 
 <pre>
-outer@ for i in range(1, 10):
-    inner@ for j in range(1, 5):
-        if i == 5: break outer@
+<i>outer@</i> for i in range(1, 10):
+    <i>inner@</i> for j in range(1, 5):
+        if i == 5: break <i>outer@</i>
         print(i, j)
 </pre>
 
 ### Continue
 
-To continue the loop use the keyword <b>continue</b>
+To continue the loop use the keyword **continue**. Continue also works with labels.
 
 <pre>
-<b>for</b> index in range(1, 10):
-    <b>if</b> index == 5: <b>continue</b>
+<i>@outer</i> <b>for</b> index in range(1, 10):
+    <b>if</b> index == 5: <b>continue</b> <i>outer@</i>
     print(index)
 </pre>
 
