@@ -23,9 +23,6 @@ Floating point numbers: *123.456*
 ## Operations
 
 - It's supported the standard set of arithmetical operations over numbers (+ - * / %)
-- Numbers division
-    - floating point division: 10 / 3 = 3.3333333333333335
-    - integer division: 10 // 3 = 3
 - Comparison end equality operators are
     - Equality checks: a == b and a != b
     - Comparison operators: a < b, a > b, a <= b, a >= b
