@@ -1,12 +1,13 @@
 # Classes, interfaces and objects
 
 All classes are of type **Any**.\
-**Any** has two methods: equals() and toString().
+**Any** has two functions: equals() and toString().
 
 ## Class declaration
 
 To declare a class we set it's name then we say that it's a class using the keyword **class**.\
-and optionally we can write some hints which explain what it inherits and if it is an abstract class for example.\
+Optionally we can write some hints which explain whether it's an abstract class or what classes it inherits or
+ what interfaces it implements.\
 After the class is declared it's instantiated an object with the name of the class that has a function **new**.
 
 <pre>
@@ -50,6 +51,8 @@ Constructor is just a **new** function which returns an object, you don't have t
 
 <pre>
 Person <b>class</b>:
+    name str val
+    age int val
     new(name str, age int) Person: <i># "Person" can be omitted</i>
         <b>this</b>.name = name
         <b>this</b>.age = age
@@ -64,7 +67,7 @@ passport Passport val = new(name, age)
 ### Object properties
 
 Properties can be declared either as mutable using the **var** keyword, or as read-only using the **val** keyword.\
-read-only property must be assigned in the constructor:
+non-initialized properties must be assigned in the constructor:
 <pre>
 Person <b>class</b>:
     name str <b>val</b>
@@ -72,6 +75,7 @@ Person <b>class</b>:
 
     new(name str):
         <b>this</b>.name = name
+        <b>this</b>.mood = "Ok"
 </pre>
 
 To use a property use *dot* notation:
@@ -106,8 +110,7 @@ Male <b>class</b> Human, Printable, Cloneable:
 ### Parent property
 
 Much like in java instead of calling *super constructor* there exists a special property for each object, called
- "parent". The rule is to have *parent* initialized right before the body of the new method.\
-So if the derived class has a primary constructor, the parent property must be initialized right in the first line
+ "parent". So if the derived class has a primary constructor, the parent property must be initialized right in the first line
  inside the constructor as in java:
 
 <pre>
@@ -130,7 +133,7 @@ Polygon <b>class</b> <b>abstract</b>:
     area() int <b>abstract</b>
 
 Rectangle <b>class</b> Polygon:
-    area() <b>overridden</b>int:
+    area() <b>overridden</b> int:
         <b>return</b> randomInt()
 </pre>
 
@@ -167,7 +170,7 @@ You can provide implementations for a predefined set of operators on your types.
 ## Visibility modifiers
 
 Functions and properties can have visibility modifiers.
- You can use **private** **public** and **protected** modifiers.
+ You can use **private**, **public** and **protected** modifiers.
  Visibility modifiers only make sense inside the class declaration and **public** is used by default.\
 To set the modifier for the function set it after the function arguments:
 
@@ -175,7 +178,7 @@ To set the modifier for the function set it after the function arguments:
 Person <b>class</b>:
     name str <b>private</b>
     age int <b>protected</b>
-    mood str <b>var</b> <b>public</b> <i># <b>public</b> by default</i>
+    mood str <b>var</b> <b>public</b> = "Ok" <i># <b>public</b> by default</i>
 
     new (name str, age int):
         <b>this</b>.name = name
@@ -190,16 +193,16 @@ If you mark something as private it's only visible inside for the class instance
 
 ## Interfaces
 
-Interfaces in can contain declarations of abstract methods, as well as method implementations.
- What makes them different from abstract classes is that interfaces cannot store state.
-
-
-An interface is defined using the keyword **interface**
+Interfaces can contain declarations of abstract methods, as well as method implementations.
+ What makes them different from abstract classes is that interfaces cannot store state.\
+When an interface of some name **X** is declared there's created a global object with the name **X** which has
+ with the functions that are implemented.\
+An interface is defined using the keyword **interface**:
 
 <pre>
 Person <b>interface</b>:
-    name() str:
-        <b>return</b> "" <i># by default</i>
+    name() str: <b>return</b> ""
+    interfaceFunction() str: return "interface function"
     <i># abstract keyword is optional</i>
     age() <b>abstract</b> int
     stringRepresentation() str:
@@ -211,7 +214,7 @@ To implement an interface we must provide it's name in *hints* (after the **inte
 <pre>
 Ann <b>interface</b> Person:
     name() <b>overridden</b> str:
-        <b>return</b> "Ann"
+        <b>return</b> "Ann" + Person.interfaceFunction()
     age() <b>overridden</b> int:
         <b>return</b> 25
 </pre>
@@ -220,7 +223,8 @@ Ann <b>interface</b> Person:
 
 An interface can derive from other interfaces and thus both provide implementations for their members and declare new
  functions and properties. Quite naturally, classes implementing such an interface are only required to define
- the missing implementations:
+ the missing implementations. If a class *A* implements interfaces *B_with_foo* and *C_with_foo* and both of these
+ interfaces have a function **foo**, then *A* instances should override the **foo** function:
 
 <pre>
 Named <b>interface</b>:
