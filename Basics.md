@@ -139,9 +139,13 @@ hello2 str = "Hello"
 
 ## Lists
 
-All the lists are of type List<SomeType>.\
+All the lists are of type List<SomeType>.
+
 To create a list use the notation from python:
 
 <pre>
-<i># todo</i>
+names List<str> <b>val</b> = ["Rob", "Bob", "Ann"] 
+
+<i># It's the same as</i>
+names List<str> <b>val</b> = new(["Rob", "Bob", "Ann"])
 </pre>
