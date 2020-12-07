@@ -107,10 +107,12 @@ Labels have the form of an identifier followed by the @ sign, for example: abc@,
 To label an expression, we just put a label in front of it:
 
 <pre>
-<i>outer@</i> for i in range(1, 10):
-    <i>inner@</i> for j in range(1, 5):
-        if i == 5: break <i>outer@</i>
+outer@ for i <b>in</b> range(1, 10) {
+    inner@ for j <b>in</b> range(1, 5) {
+        if i == 5 { <b>break</b>@ outer }
         print(i, j)
+    }
+}
 </pre>
 
 ### Continue
@@ -118,10 +120,11 @@ To label an expression, we just put a label in front of it:
 To continue the loop use the keyword **continue**. Continue also works with labels.
 
 <pre>
-<i>@outer</i> <b>for</b> index in range(1, 10):
-    <b>if</b> index == 5: <b>continue</b> <i>outer@</i>
+outer@
+for index <b>in</b> range(1, 10) {
+    if index == 5 { <b>continue</b>@ outer }
     print(index)
-</pre>
+}</pre>
 
 ## Variables
 
@@ -155,8 +158,8 @@ All the lists are of type List<SomeType>.
 To create a list use the notation from python:
 
 <pre>
-names List<str> <b>val</b> = ["Rob", "Bob", "Ann"] 
+names List <b>val</b> = ["Rob", "Bob", "Ann"]
 
 <i># It's the same as</i>
-names List<str> <b>val</b> = new(["Rob", "Bob", "Ann"])
+names List <b>val</b> = new(["Rob", "Bob", "Ann"])
 </pre>
