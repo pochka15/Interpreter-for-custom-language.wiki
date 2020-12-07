@@ -40,12 +40,11 @@ String literals are writen in double quotes.
 
 <pre>
 <i># Simple string literal</i>
-helloWorld str val = "Hello + " world"
+helloWorld str <b>val</b> = "Hello" + " world"
 
 <i># Iteration over a string value</i>
-for character in helloWorld: print character
+for character <b>in</b> helloWorld { print(character)}
 </pre>
-
 
 ## Control Flow: if, for, while
 
@@ -55,19 +54,22 @@ if is an expression, i.e. it returns a value. The last expression is the value o
 
 <pre>
 <i># Traditional usage</i>
-age int var = 10
-<b>if</b> nextYear: age = 11
+age int <b>var</b> = 10
+if nextYear {age = 11}
 
-<i># With else</i>
-<b>if</b> age < 10:
+<i># With <b>else</b></i>
+if age < 10 {
     "Young"
-<b>elif</b> age > 10 and age < 18:
+}
+<b>else</b> if age > 10 && age < 18 {
     "Teenager"
-<b>else</b>:
+}
+<b>else</b> {
     "Adult"
+}
 
 <i># As expression </i>
-isYoung bool val = <b>if</b> age < 10 True <b>else</b> False
+isYoung bool <b>val</b> = if age < 10 {true} <b>else</b> {false}
 </pre>
 
 ### For loop
