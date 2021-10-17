@@ -33,7 +33,6 @@ Class body can contain:
 Classes cannot have so called **static** functions as in java.\
 To call a function of an instance, use **dot** notation:
 
-todo: check
 <pre>
 <i># <b>class</b> declaration</i>
 <b>class</b> Person {
@@ -139,7 +138,6 @@ To implement an operator, we provide a member function with a fixed name,
 for the corresponding type, i.e. left-hand side type for binary operations and argument type for unary ones.
 Functions that overload operators need to a corresponding name.
 
-todo: check
 | Expression | Translated to       |
 |------------|---------------------|
 | a + b      | a.plus(b)           |
