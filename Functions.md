@@ -23,7 +23,6 @@ The return type can be omitted in case it's a void or in case it can be derived 
 
 When calling a function the arguments must be provided in the proper sequence as they were declared
 
-todo: check
 <pre>
 /f make_pretty (name str, age int) {
     ret name + str(age)
