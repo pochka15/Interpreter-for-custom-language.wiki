@@ -17,12 +17,12 @@ Boolean values are of type: **bool**. They can have either **true** or **false**
 ## Literal constants
 
 Decimals: *123*\
-Longs are tagged by a capital L: *123L*\
 Floating point numbers: *123.456*
 
 ## Operations
 
-- It's supported the standard set of arithmetical operations over numbers (+ - * / %)
+- It's supported the standard set of arithmetical operations over numbers (+ - * // %)
+- Yeah, division symbol is: // because we use slash for the slashed keywords
 - Comparison end equality operators are
     - Equality checks: a == b and a != b
     - Comparison operators: a < b, a > b, a <= b, a >= b
@@ -31,19 +31,17 @@ Floating point numbers: *123.456*
     - && – lazy conjunction
     - ! - negation
 
-It's possible to make operators overloading for classes (Read the wiki about classes).
-
 ## Strings
 
 The type of strings is **str**. Strings can be concatenated and iterated.\
-String literals are writen in double quotes.
+String literals are written in double quotes.
 
 <pre>
 <i># Simple string literal</i>
-helloWorld str <b>val</b> = "Hello" + " world"
+/c helloWorld str = "Hello" + " world"
 
 <i># Iteration over a string value</i>
-for character <b>in</b> helloWorld { print(character)}
+/f character <b>in</b> helloWorld { print(character)}
 </pre>
 
 ## Control Flow: if, for, while
@@ -51,25 +49,22 @@ for character <b>in</b> helloWorld { print(character)}
 ### If Expression
 
 if is an expression, i.e. it returns a value. The last expression is the value of the if expression.
-
 <pre>
 <i># Traditional usage</i>
-age int <b>var</b> = 10
-if nextYear {age = 11}
+/v age int = 10
+<b>if</b> nextYear {age = 11}
 
 <i># With <b>else</b></i>
-if age < 10 {
+<b>if</b> age < 10 {
     "Young"
-}
-<b>else</b> if age > 10 && age < 18 {
+} <b>else if</b> age > 10 && age < 18 {
     "Teenager"
-}
-<b>else</b> {
+} <b>else</b> {
     "Adult"
 }
 
 <i># As expression </i>
-isYoung bool <b>val</b> = if age < 10 {true} <b>else</b> {false}
+/c isYoung bool = <b>if</b> age < 10 {true} <b>else</b> {false}
 </pre>
 
 ### For loop
@@ -77,15 +72,13 @@ isYoung bool <b>val</b> = if age < 10 {true} <b>else</b> {false}
 For loop iterates through anything that provides an iterator.\
 Iterator must have:
 
-- function *iterator()*, whose return type is Iterator<YourClass>
+- function *iterator()*, whose return type can be any type like e.x. int
     - has a member function *next()*, and
     - has a member function *hasNext()* that returns bool.
 
-After the **for** keyword you can declare all the variables that will correspond to the iterated values. E.x. When you iterate through some objects that overload the [] operator then you can declare 2 variables that will correspond to the value[0] and value[1]
-
 <pre>
-<i># Here values of the enumerate function will be of type List, containing 2 elements</i>
-<b>for</b> index, value in enumerate(range(1, 10)): print(index, value)
+<i># same as for (int i = 1; i <= 10; i++) </i>
+<b>for</b> value in range(1, 10): print(value)
 </pre>
 
 ### While Loop
@@ -93,10 +86,11 @@ After the **for** keyword you can declare all the variables that will correspond
 Just a usual while loop:
 
 <pre>
-x int val = 5
-<b>while</b> x > 0:
+/v x int = 5
+<b>while</b> x > 0 {
     print(x)
     x -= 1
+}
 </pre>
 
 ### Break
@@ -107,8 +101,8 @@ Labels have the form of an identifier followed by the @ sign, for example: abc@,
 To label an expression, we just put a label in front of it:
 
 <pre>
-outer@ for i <b>in</b> range(1, 10) {
-    inner@ for j <b>in</b> range(1, 5) {
+outer@ <b>for</b> i <b>in</b> range(1, 10) {
+    inner@ <b>for</b> j <b>in</b> range(1, 5) {
         if i == 5 { <b>break</b>@ outer }
         print(i, j)
     }
@@ -121,35 +115,24 @@ To continue the loop use the keyword **continue**. Continue also works with labe
 
 <pre>
 outer@
-for index <b>in</b> range(1, 10) {
-    if index == 5 { <b>continue</b>@ outer }
+<b>for</b> index <b>in</b> range(1, 10) {
+    <b>if</b> index == 5 { <b>continue</b>@ outer }
     print(index)
 }</pre>
 
 ## Variables
 
-It's possible to declare a variable using the **var** keyword. If you want to declare a read-only variable use **val**
- keyword. By default a variable is declared as read-only.
+It's possible to declare a variable using the slashed **/v** keyword. If you want to declare a constant (read-only variable) use **/c**
+keyword.
 
 <pre>
-<i># <b>var</b></i>
-name str <b>var</b> = "Name"
+<i># variable</i>
+/v name str = "Name"
 name = "Edited name"
 
-<i># <b>val</b></i>
-hello str <b>val</b> = "Hello"
-<i># Without explicit <b>val</b></i>
-hello2 str = "Hello"
+<i># constant</i>
+/c hello str = "Hello"
 </pre>
-
-Variables have to be assigned in place or in constructor:
-
-# good
-name str var = ""
-
-name str var
-age int val
-name = "Hello" # Bad!
 
 ## Lists
 
@@ -158,8 +141,5 @@ All the lists are of type List<SomeType>.
 To create a list use the notation from python:
 
 <pre>
-names List <b>val</b> = ["Rob", "Bob", "Ann"]
-
-<i># It's the same as</i>
-names List <b>val</b> = new(["Rob", "Bob", "Ann"])
+/c names List = ["Rob", "Bob", "Ann"]
 </pre>
