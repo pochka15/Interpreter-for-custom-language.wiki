@@ -17,7 +17,7 @@ Example:
 </pre>
 
 Each parameter must be explicitly typed and parameters must be separated using commas.\
-The return type can be omitted in case it's void or in case it can be derived from the return expression.
+The return type can be omitted in case it's a void or in case it can be derived from the return expression.
 
 ## Function call
 
