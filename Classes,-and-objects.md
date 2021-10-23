@@ -42,7 +42,7 @@ To call a function of an instance, use **dot** notation:
     /f pretty_info() { ret name + str(age) }
 }
 
-/c p Person = Person() <i># Or you can call Person()</i>
+/c p Person = Person()
 print(p.pretty_info())
 
 <i># simplified version</i>
