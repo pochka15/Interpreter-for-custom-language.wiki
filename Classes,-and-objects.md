@@ -8,7 +8,7 @@ In the first implementation of language class can have one parent.
 ## Class declaration
 
 To declare a class we say: "class" NAME optional_parent "{" class_body "}"\
-After the class is declared it's instantiated an object with the name of the class that has a function **new**.
+After the class is declared we can instantiate an object calling the constructor like in python.
 
 <pre>
 <b>class</b> Human {
@@ -25,7 +25,7 @@ After the class is declared it's instantiated an object with the name of the cla
 
 Class body can contain:
 - Functions
-- Constructors (they are the *new* functions)
+- Constructors
 - Properties
 
 ### Functions
@@ -42,32 +42,27 @@ To call a function of an instance, use **dot** notation:
     /f pretty_info() { ret name + str(age) }
 }
 
-/c p Person = new() <i># Or you can call Person.new()</i>
+/c p Person = Person() <i># Or you can call Person()</i>
 print(p.pretty_info())
 
 <i># simplified version</i>
-print(Person.new().pretty_info())
+print(Person().pretty_info())
 </pre>
 
 ### Constructors
 
-Constructor is just a **new** function which returns an object, you don't have to write the return statement:
+Constructor is just a function with the name of a class which returns an object, you don't have to write the return statement:
 
 <pre>
 <b>class</b> Person:
     /c name str
     /c age int
 
-    /f new(name str, age int) Person: <i># "Person" can be omitted</i>
+    /f Person(name str, age int) {
         <b>this</b>.name = name
         <b>this</b>.age = age
+    }
 </pre>
-
-To call a constructor we can call the **new** function:
-
-```txt
-/c passport Passport = new(name, age) # no need for Passport.new()
-```
 
 ### Object properties
 
@@ -79,14 +74,17 @@ Person <b>class</b>:
     /c name str
     /v mood str
 
-    /f new(name str):
+    /f new(name str) {
         <b>this</b>.name = name
         <b>this</b>.mood = "Ok"
+    }
 </pre>
 
 To use a property use *dot* notation:
 <pre>
-/c person Person = new("Rob")
+/c person Person = Person("Rob")
+# Simplified version
+# /c person = Person("Rob")
 print(person.name)
 </pre>
 
@@ -123,9 +121,9 @@ inside the constructor as in java:
 
 <b>class</b> Male Human
     /c age int
-    /f new(name str, age int) {
-        <i># Here we must initialize the parent property</i>
-        parent = new(name)
+    /f Male(name str, age int) {
+        <i># Here we must initialize the 'parent' property</i>
+        parent = Human(name)
         this.age = age
     }
 </pre>
