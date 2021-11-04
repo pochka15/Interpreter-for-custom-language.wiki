@@ -93,33 +93,17 @@ Just a usual while loop:
 ### Break
 
 It's possible to use <b>break</b> keyword to stop the inner loop.\
-To stop some outer loop <b>labels</b> are used. Any loop (for or while) may be marked with a label.
-Labels have the form of an identifier followed by the @ sign, for example: abc@, fooBar@ are valid labels.
-To label an expression, we just put a label in front of it:
 
 <pre>
-outer@ <b>for</b> i <b>in</b> range(1, 10) {
-    inner@ <b>for</b> j <b>in</b> range(1, 5) {
-        if i == 5 { <b>break</b>@ outer }
-        print(i, j)
+    <b>for</b> i <b>in</b> range(1, 10) {
+        if i == 2 { <b>break</b> }
     }
-}
 </pre>
-
-### Continue
-
-To continue the loop use the keyword **continue**. Continue also works with labels.
-
-<pre>
-outer@
-<b>for</b> index <b>in</b> range(1, 10) {
-    <b>if</b> index == 5 { <b>continue</b>@ outer }
-    print(index)
-}</pre>
 
 ## Variables
 
-It's possible to declare a variable using the slashed **/v** keyword. If you want to declare a constant (read-only variable) use **/c**
+It's possible to declare a variable using the slashed **/v** keyword. If you want to declare a constant (read-only
+variable) use **/c**
 keyword.
 
 <pre>
