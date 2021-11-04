@@ -69,16 +69,13 @@ if is an expression, i.e. it returns a value. The last expression is the value o
 
 ### For loop
 
-For loop iterates through anything that provides an iterator.\
-Iterator must have:
-
-- function *iterator()*, whose return type can be any type like e.x. int
-    - has a member function *next()*, and
-    - has a member function *hasNext()* that returns bool.
+For loop iterates through lists.\
 
 <pre>
 <i># same as for (int i = 1; i <= 10; i++) </i>
 <b>for</b> value in range(1, 10): print(value)
+
+<b>for</b> value in [1, 2, 3]: print(value)
 </pre>
 
 ### While Loop
