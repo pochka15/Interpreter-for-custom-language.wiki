@@ -2,16 +2,16 @@
 
 ## Function declarations
 
-Function declaration has the next syntax (something in brackets [] mean optional):
+Function declaration has the next syntax (something in brackets [] means optional):
 
 <pre>
-"/f" NAME function_parameters "(" comma_separated_parameters ")" "{" statements_block "}"
+NAME function_parameters "(" comma_separated_parameters ")" "{" statements_block "}"
 </pre>
 
 Example:
 
 <pre>
-    /f foo int (a int, b int) {
+    foo int (a int, b int) {
         <b>ret</b> a + b
     }
 </pre>
@@ -24,10 +24,35 @@ The return type can be omitted in case it's a void or in case it can be derived 
 When calling a function the arguments must be provided in the proper sequence as they were declared
 
 <pre>
-/f make_pretty (name str, age int) {
-    ret name + str(age)
+make_pretty (name str, age int) {
+    <b>ret</b> name + str(age)
 }
 
 <i># function call</i>
 make_pretty("Bob", 10)
+</pre>
+
+## Function parameters
+
+Arguments are passed by reference except string, int, bool, float, they are passed by values.
+
+<pre>
+<i># Function declaration</i>
+insert(elements List, el int) {
+    return list.add(el)
+}
+
+<i># Pass by reference</i>
+<b>c</b> elements = [1, 2, 3]
+insert(elements, 4)
+<i># elements = [1, 2, 3, 4]</i>
+</pre>
+
+Each parameter is constant by default.
+
+<pre>
+<i># Function declaration</i>
+foo (param int) {
+    param = 10 <i># BAD, won't work</i>
+}
 </pre>
