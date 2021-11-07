@@ -14,7 +14,7 @@ Function call
 When calling a function the arguments must be provided in the proper sequence as they were declared
 
 make_pretty (name str, age int) {
-    ret name + str(age)
+ret name + str(age)
 }
 
 # function call
@@ -24,7 +24,7 @@ Arguments are passed by reference except string, int, bool, float, they are pass
 
 # Function declaration
 insert(elements List, el int) {
-    return list.add(el)
+return list.add(el)
 }
 
 # Pass by reference
@@ -35,5 +35,5 @@ Each parameter is constant by default.
 
 # Function declaration
 foo (param int) {
-    param = 10 # BAD, won't work
+param = 10 # BAD, won't work
 }
