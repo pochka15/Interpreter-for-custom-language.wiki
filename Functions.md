@@ -56,3 +56,7 @@ foo (param int) {
     param = 10 <i># BAD, won't work</i>
 }
 </pre>
+
+## Default functions
+
+- _print(element: AnyType) -> void_ - it prints an element with a newline
