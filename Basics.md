@@ -4,6 +4,16 @@
 
 There are 2 built-in types representing numbers: **int**, **float**.
 
+int can be implicitly casted to float:
+
+<pre>
+<b>c</b> money int = 10
+<b>c</b> amount <b>float</b> = money
+
+<i># Iteration over a string value</i>
+for character <b>in</b> helloWorld { print(character)}
+</pre>
+
 ## Boolean
 
 Boolean values are of type: **bool**. They can have either **true** or **false** values.
