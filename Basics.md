@@ -7,7 +7,7 @@ There are 2 built-in types representing numbers: **int**, **float**.
 int can be implicitly casted to float:
 
 <pre>
-<b>c</b> money int = 10
+<b>c</b> money <b>int</b> = 10
 <b>c</b> amount <b>float</b> = money
 
 <i># Iteration over a string value</i>
