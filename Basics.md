@@ -26,7 +26,7 @@ Floating point numbers: *123.456*
 
 ## Strings
 
-The type of strings is **str**. Strings can be concatenated and used in the for loop to iterate through the charactrs.\
+The type of strings is **str**. Strings can be concatenated and used in the for loop to iterate through the characters.\
 String literals are written in double quotes.
 
 <pre>
