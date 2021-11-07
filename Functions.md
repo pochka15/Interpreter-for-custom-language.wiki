@@ -1,39 +1,58 @@
-Function declarations
+# Functions
+
+## Function declarations
+
 Function declaration has the next syntax (something in brackets [] means optional):
 
+<pre>
 NAME function_parameters "(" comma_separated_parameters ")" "{" statements_block "}"
+</pre>
+
 Example:
 
+<pre>
     foo int (a int, b int) {
-        ret a + b
+        <b>ret</b> a + b
     }
-Each parameter must be explicitly typed and parameters must be separated using commas.
+</pre>
+
+Each parameter must be explicitly typed and parameters must be separated using commas.\
 The return type can be omitted in case it's a void or in case it can be derived from the return expression.
 
-Function call
+## Function call
+
 When calling a function the arguments must be provided in the proper sequence as they were declared
 
+<pre>
 make_pretty (name str, age int) {
-ret name + str(age)
+    <b>ret</b> name + str(age)
 }
 
-# function call
+<i># function call</i>
 make_pretty("Bob", 10)
-Function parameters
+</pre>
+
+## Function parameters
+
 Arguments are passed by reference except string, int, bool, float, they are passed by values.
 
-# Function declaration
+<pre>
+<i># Function declaration</i>
 insert(elements List, el int) {
-return list.add(el)
+    return list.add(el)
 }
 
-# Pass by reference
-c elements = [1, 2, 3]
+<i># Pass by reference</i>
+<b>c</b> elements = [1, 2, 3]
 insert(elements, 4)
-# elements = [1, 2, 3, 4]
+<i># elements = [1, 2, 3, 4]</i>
+</pre>
+
 Each parameter is constant by default.
 
-# Function declaration
+<pre>
+<i># Function declaration</i>
 foo (param int) {
-param = 10 # BAD, won't work
+    param = 10 <i># BAD, won't work</i>
 }
+</pre>
