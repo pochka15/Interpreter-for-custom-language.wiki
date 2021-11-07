@@ -109,10 +109,21 @@ name = "Edited name"
 
 ## Lists
 
-All the lists are of type List<SomeType>.
+Lists are created by using the bracket notation e.x. [1, 2, 3]. Elements must have 1 common type like integers or
+strings. It's not possible to have such a list: ["hello", 10].
 
-To create a list use the notation from python:
+Lists have default methods and can return element at index:
 
 <pre>
-<b>c</b> names List = ["Rob", "Bob", "Ann"]
+<i># Create a list</i>
+<b>c</b> numbers List = [1, 2, 3]
+
+<i># Get element by index</i>
+<b>c</b> first_element int = numbers[0] <i># Indexation starts from 0</i>
+<i># first_element = 1</i>
+
+<i># Add element to the end</i>
+numbers.add(4)
+
+<b>c</b> last_element = numbers[3] <i># last_element = 4</i>
 </pre>
