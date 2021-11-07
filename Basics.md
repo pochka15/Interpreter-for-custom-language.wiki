@@ -2,13 +2,7 @@
 
 ## Numbers
 
-There are 3 built-in types representing numbers:
-
-| Type  | Size (bits) |
-|-------|-------------|
-| int   | 32          |
-| long  | 64          |
-| float | 64          |
+There are 2 built-in types representing numbers: **int**, **float**.
 
 ## Boolean
 
@@ -21,8 +15,7 @@ Floating point numbers: *123.456*
 
 ## Operations
 
-- It's supported the standard set of arithmetical operations over numbers (+ - * // %)
-- Yeah, division symbol is: // because we use slash for the slashed keywords
+- It's supported the standard set of arithmetical operations over numbers (+ - * / %)
 - Comparison end equality operators are
     - Equality checks: a == b and a != b
     - Comparison operators: a < b, a > b, a <= b, a >= b
@@ -38,10 +31,10 @@ String literals are written in double quotes.
 
 <pre>
 <i># Simple string literal</i>
-/c helloWorld str = "Hello" + " world"
+c helloWorld <b>str</b> = "Hello" + " world"
 
 <i># Iteration over a string value</i>
-/f character <b>in</b> helloWorld { print(character)}
+for character <b>in</b> helloWorld { print(character)}
 </pre>
 
 ## Control Flow: if, for, while
@@ -51,7 +44,7 @@ String literals are written in double quotes.
 if is an expression, i.e. it returns a value. The last expression is the value of the if expression.
 <pre>
 <i># Traditional usage</i>
-/v age int = 10
+<b>v</b> age int = 10
 <b>if</b> nextYear {age = 11}
 
 <i># With <b>else</b></i>
@@ -64,12 +57,12 @@ if is an expression, i.e. it returns a value. The last expression is the value o
 }
 
 <i># As expression </i>
-/c isYoung bool = <b>if</b> age < 10 {true} <b>else</b> {false}
+<b>c</b> isYoung bool = <b>if</b> age < 10 {true} <b>else</b> {false}
 </pre>
 
 ### For loop
 
-For loop iterates through lists.\
+For loop iterates through lists.
 
 <pre>
 <i># same as for (int i = 1; i <= 10; i++) </i>
@@ -83,7 +76,7 @@ For loop iterates through lists.\
 Just a usual while loop:
 
 <pre>
-/v x int = 5
+<b>v</b> x int = 5
 <b>while</b> x > 0 {
     print(x)
     x -= 1
@@ -102,17 +95,16 @@ It's possible to use <b>break</b> keyword to stop the inner loop.\
 
 ## Variables
 
-It's possible to declare a variable using the slashed **/v** keyword. If you want to declare a constant (read-only
-variable) use **/c**
-keyword.
+It's possible to declare a variable using the **v** keyword. If you want to declare a constant (read-only variable)
+use **c** keyword.
 
 <pre>
 <i># variable</i>
-/v name str = "Name"
+<b>v</b> name str = "Name"
 name = "Edited name"
 
 <i># constant</i>
-/c hello str = "Hello"
+<b>c</b> hello str = "Hello"
 </pre>
 
 ## Lists
@@ -122,5 +114,5 @@ All the lists are of type List<SomeType>.
 To create a list use the notation from python:
 
 <pre>
-/c names List = ["Rob", "Bob", "Ann"]
+<b>c</b> names List = ["Rob", "Bob", "Ann"]
 </pre>
