@@ -11,7 +11,7 @@ int can be implicitly casted to float:
 <b>c</b> amount <b>float</b> = money
 
 <i># Iteration over a string value</i>
-for character <b>in</b> helloWorld { print(character)}
+<b>for</b> character <b>in</b> helloWorld { print(character)}
 </pre>
 
 ## Boolean
