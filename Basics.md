@@ -135,5 +135,5 @@ Lists have default methods and can return element at index:
 <i># Add element to the end</i>
 numbers.add(4)
 
-<b>c</b> last_element = numbers[3] <i># last_element = 4</i>
+<b>c</b> last_element = numbers[numbers.size() - 1] <i># last_element = 4</i>
 </pre>
