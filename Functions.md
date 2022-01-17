@@ -64,4 +64,4 @@ foo (param int) {
 - _append(element: AnyType, elements: AnyList) -> AnyList_ - add item to list
 - _remove(element: AnyType, elements: AnyList) -> AnyList_ - remove item from list
 - _len(elements: AnyList) -> AnyList_ - length of a list
-- _range(from: int, to: int) -> Iterable_ - range from:to inclusive 
+- _range(from: int, to: int) -> Iterable_ - range from:to exclusive 
