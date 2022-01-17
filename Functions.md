@@ -5,26 +5,25 @@
 Function declaration has the next syntax (something in brackets [] means optional):
 
 <pre>
-NAME function_parameters "(" comma_separated_parameters ")" "{" statements_block "}"
+function_declaration: NAME "(" function_parameters? ")" function_return_type "{" statements_block "}"
 </pre>
 
 Example:
 
 <pre>
-    foo int (a int, b int) {
+    foo (a int, b int) int {
         <b>ret</b> a + b
     }
 </pre>
 
-Each parameter must be explicitly typed and parameters must be separated using commas.\
-The return type can be omitted in case it's a void or in case it can be derived from the return expression.
+Each parameter must be explicitly typed and parameters must be separated using commas.
 
 ## Function call
 
 When calling a function the arguments must be provided in the proper sequence as they were declared
 
 <pre>
-make_pretty (name str, age int) {
+make_pretty (name str, age int) str {
     <b>ret</b> name + str(age)
 }
 
@@ -38,14 +37,16 @@ Arguments are passed by reference except string, int, bool, float, they are pass
 
 <pre>
 <i># Function declaration</i>
-insert(elements List, el int) {
-    return list.add(el)
+insert(from IntList, to IntList) IntList {
+    for x in from {
+        append(x, to)
+    }
+    ret to
 }
 
 <i># Pass by reference</i>
-<b>c</b> elements = [1, 2, 3]
-insert(elements, 4)
-<i># elements = [1, 2, 3, 4]</i>
+let elements IntList = insert([4, 5, 6], [1, 2, 3])
+<i># elements = [1, 2, 3, 4, 5, 6]</i>
 </pre>
 
 Each parameter is constant by default.
@@ -53,10 +54,14 @@ Each parameter is constant by default.
 <pre>
 <i># Function declaration</i>
 foo (param int) {
-    param = 10 <i># BAD, won't work</i>
+    param = 10 <i># BAD, cannot reassign</i>
 }
 </pre>
 
 ## Default functions
 
-- _print(element: AnyType) -> void_ - it prints an element with a newline
+- _print(element: AnyType) -> None_ - it prints an element with a newline
+- _append(element: AnyType, elements: AnyList) -> AnyList_ - add item to list
+- _remove(element: AnyType, elements: AnyList) -> AnyList_ - remove item from list
+- _len(elements: AnyList) -> AnyList_ - length of a list
+- _range(from: int, to: int) -> Iterable_ - range from:to inclusive 
