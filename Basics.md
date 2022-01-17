@@ -119,11 +119,13 @@ name = "Edited name"
 Lists are created by using the bracket notation e.x. [1, 2, 3]. Elements must have 1 common type like integers or
 strings. It's not possible to have such a list: ["hello", 10].
 
+Lists can be of type: IntList, StrList, FloatList, BoolList
+
 There exist default method on lists:
 
 <pre>
 <i># Create a list</i>
-<b>let</b> numbers List = [1, 2, 3]
+<b>let</b> numbers IntList = [1, 2, 3]
 
 <i># Get element by index</i>
 <b>let</b> first_element int = numbers[0] <i># Indexation starts from 0</i>
