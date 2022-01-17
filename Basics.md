@@ -57,7 +57,7 @@ if is an expression, i.e. it returns a value. To return a value use **ret** keyw
 <i># With <b>else</b></i>
 <b>if</b> age < 10 {
     <b>ret</b> "Young"
-} <b>else if</b> age > 10 && age < 18 {
+} <b>else if</b> age > 10 and age < 18 {
     <b>ret</b> "Teenager"
 } <b>else</b> {
     <b>ret</b> "Adult"
